@@ -1,0 +1,74 @@
+[gd_scene load_steps=11 format=3 uid="uid://cl5utd2betc4n"]
+
+[ext_resource type="Texture2D" uid="uid://dbjieuxrvy1i6" path="res://Sunny Land Collection Files/Assets/Props Items and VFX/Sunnyland items/Sprites/cherry/cherry-1.png" id="1_23ec4"]
+[ext_resource type="Texture2D" uid="uid://d37e5vnajg304" path="res://Sunny Land Collection Files/Assets/Props Items and VFX/Sunnyland items/Sprites/cherry/cherry-2.png" id="2_6l7cj"]
+[ext_resource type="Texture2D" uid="uid://u0lb7y75gdec" path="res://Sunny Land Collection Files/Assets/Props Items and VFX/Sunnyland items/Sprites/cherry/cherry-3.png" id="3_mefi4"]
+[ext_resource type="Texture2D" uid="uid://c6u3uk2ild47" path="res://Sunny Land Collection Files/Assets/Props Items and VFX/Sunnyland items/Sprites/cherry/cherry-4.png" id="4_n1eui"]
+[ext_resource type="Texture2D" uid="uid://ctutxytt3m3id" path="res://Sunny Land Collection Files/Assets/Props Items and VFX/Sunnyland items/Sprites/cherry/cherry-5.png" id="5_fb2es"]
+[ext_resource type="Texture2D" uid="uid://kodmp0d5820s" path="res://Sunny Land Collection Files/Assets/Props Items and VFX/Sunnyland items/Sprites/cherry/cherry-6.png" id="6_obxai"]
+[ext_resource type="Texture2D" uid="uid://1iwiibbgohab" path="res://Sunny Land Collection Files/Assets/Props Items and VFX/Sunnyland items/Sprites/cherry/cherry-7.png" id="7_23mi0"]
+
+[sub_resource type="GDScript" id="GDScript_23ec4"]
+script/source = "extends Area2D
+
+
+
+
+func _on_body_entered(body: Node2D) -> void:
+	if body.name==\"Player\":
+		Game.Gold+=5
+		var tween = get_tree().create_tween()
+		var tween1 = get_tree().create_tween()
+
+		tween.tween_property(self,\"position\",position-Vector2(0,35),0.35)
+		tween1.tween_property(self,\"modulate:a\",0,0.3)
+
+		tween.tween_callback(queue_free)
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8p0ax"]
+radius = 8.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ol012"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_23ec4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_6l7cj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_mefi4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_n1eui")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_fb2es")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_obxai")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_23mi0")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[node name="cherry" type="Area2D"]
+script = SubResource("GDScript_23ec4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-2, 0)
+shape = SubResource("CircleShape2D_8p0ax")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_ol012")
+animation = &"Idle"
+autoplay = "Idle"
+metadata/_edit_lock_ = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

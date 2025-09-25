@@ -1,0 +1,12 @@
+res://main.gd
+res://main.tscn
+res://world.tscn
+res://Player/Player.tscn
+res://Player/player.gd
+res://BG.tscn
+res://bg.gd
+res://Frog.tscn
+res://frog.gd
+res://Global/Game.gd
+res://Global/Utils.gd
+res://collectables/cherry.tscn

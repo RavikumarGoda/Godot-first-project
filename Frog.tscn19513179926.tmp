@@ -1,0 +1,124 @@
+[gd_scene load_steps=17 format=3 uid="uid://cdu7d6nap6j70"]
+
+[ext_resource type="Texture2D" uid="uid://00d537e4a7db" path="res://Sunny Land Collection Files/Assets/Characters/Enemies and NPC/frog/Sprites/idle/frog-idle-1.png" id="1_n5nrq"]
+[ext_resource type="Script" uid="uid://dsry7nkvp3jxn" path="res://frog.gd" id="1_qwm1u"]
+[ext_resource type="Texture2D" uid="uid://bxod10kw8mlxv" path="res://Sunny Land Collection Files/Assets/Props Items and VFX/enemy-death 2/Sprites/enemy-death-1.png" id="1_xh4pd"]
+[ext_resource type="Texture2D" uid="uid://dusp2naxvcy8j" path="res://Sunny Land Collection Files/Assets/Characters/Enemies and NPC/frog/Sprites/idle/frog-idle-2.png" id="2_o57g7"]
+[ext_resource type="Texture2D" uid="uid://bd88vsma8h0r5" path="res://Sunny Land Collection Files/Assets/Props Items and VFX/enemy-death 2/Sprites/enemy-death-2.png" id="2_qwm1u"]
+[ext_resource type="Texture2D" uid="uid://dyv7isb60c1o1" path="res://Sunny Land Collection Files/Assets/Characters/Enemies and NPC/frog/Sprites/idle/frog-idle-3.png" id="3_2qd4t"]
+[ext_resource type="Texture2D" uid="uid://dbx113v1vcbi6" path="res://Sunny Land Collection Files/Assets/Props Items and VFX/enemy-death 2/Sprites/enemy-death-3.png" id="3_xbguc"]
+[ext_resource type="Texture2D" uid="uid://cer73pqkgjy6l" path="res://Sunny Land Collection Files/Assets/Characters/Enemies and NPC/frog/Sprites/idle/frog-idle-4.png" id="4_3k64a"]
+[ext_resource type="Texture2D" uid="uid://cux4fpbj34dfx" path="res://Sunny Land Collection Files/Assets/Props Items and VFX/enemy-death 2/Sprites/enemy-death-4.png" id="4_ef6ds"]
+[ext_resource type="Texture2D" uid="uid://5wyllu6n00fd" path="res://Sunny Land Collection Files/Assets/Characters/Enemies and NPC/frog/Sprites/jump/frog-jump-1.png" id="5_xh4pd"]
+[ext_resource type="Texture2D" uid="uid://n8jjpp0kxl1v" path="res://Sunny Land Collection Files/Assets/Characters/Enemies and NPC/frog/Sprites/jump/frog-jump-2.png" id="6_qwm1u"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xbguc"]
+size = Vector2(15, 11)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ef6ds"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_xh4pd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_qwm1u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_xbguc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ef6ds")
+}],
+"loop": false,
+"name": &"Death",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_n5nrq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_o57g7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_2qd4t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_3k64a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_n5nrq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_n5nrq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_n5nrq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_n5nrq")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_xh4pd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_qwm1u")
+}],
+"loop": true,
+"name": &"Jump",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qwm1u"]
+radius = 137.25
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qwm1u"]
+size = Vector2(9, 13)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ef6ds"]
+size = Vector2(25, 8.5)
+
+[node name="Frog" type="CharacterBody2D"]
+script = ExtResource("1_qwm1u")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1.5, -5.5)
+shape = SubResource("RectangleShape2D_xbguc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-0.75, -10)
+scale = Vector2(0.95714283, 0.875)
+sprite_frames = SubResource("SpriteFrames_ef6ds")
+animation = &"Idle"
+
+[node name="Playerdetection" type="Area2D" parent="."]
+visible = false
+position = Vector2(-1.25, -8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Playerdetection"]
+shape = SubResource("CircleShape2D_qwm1u")
+
+[node name="PlayerDeath" type="Area2D" parent="."]
+position = Vector2(-1.25, -8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDeath"]
+position = Vector2(-0.75, 1)
+shape = SubResource("RectangleShape2D_qwm1u")
+
+[node name="PlayerCollision" type="Area2D" parent="."]
+position = Vector2(-1.25, -8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerCollision"]
+position = Vector2(-0.25, 3.25)
+shape = SubResource("RectangleShape2D_ef6ds")
+
+[connection signal="body_entered" from="Playerdetection" to="." method="_on_playerdetection_body_entered"]
+[connection signal="body_exited" from="Playerdetection" to="." method="_on_playerdetection_body_exited"]
+[connection signal="body_entered" from="PlayerDeath" to="." method="_on_player_death_body_entered"]
+[connection signal="body_entered" from="PlayerCollision" to="." method="_on_player_collision_body_entered"]
